@@ -154,8 +154,8 @@ h1 span::before { content: ""; width: 3em; height: .22em; background: currentCol
   position: absolute;
   pointer-events: none;
   z-index: -1;
-  inset: 0 auto auto 0;
-  width: 168%;
+  inset: 0 auto auto -40%;
+  width: 208%;
   height: 106%;
 }
 @media (prefers-reduced-motion: reduce) {
