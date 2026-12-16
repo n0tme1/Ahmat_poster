@@ -60,7 +60,7 @@
   const observer = new ResizeObserver(resize)
   observer.observe(canvas)
 
-  let frame, last = 0
+  let frame, last = 0, visible = true
   function draw(now) {
     frame = requestAnimationFrame(draw)
     if (now - last < 30) return
@@ -106,10 +106,14 @@
   }
   function update() {
     cancelAnimationFrame(frame)
-    if (document.hidden || reduce.matches) return
+    if (!visible || document.hidden || reduce.matches) return
     resize()
     frame = requestAnimationFrame(draw)
   }
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting
+    update()
+  }).observe(canvas)
   document.addEventListener('visibilitychange', update)
   reduce.addEventListener('change', update)
   update()

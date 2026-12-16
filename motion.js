@@ -1,4 +1,4 @@
-const scene = document.querySelector('main')
+const scene = document.querySelector('.hero')
 const tilt = document.querySelector('#tilt')
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 const touch = matchMedia('(pointer: coarse)')

@@ -4,18 +4,39 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090e12">
-  <title>Хоккейный клуб «Ахмат» — № 20</title>
-  <link rel="stylesheet" href="./style.css?v=ice2">
-  <script defer src="./motion.js"></script>
-  <script defer src="./ice.js?v=ice3"></script>
+  <title>Ахмат-Гранит — молодёжный хоккейный клуб из Грозного</title>
+  <meta name="description" content="Матчи и состав МХК «Ахмат-Гранит» в сезоне РХЛ 2026/27. Расписание домашних игр в Грозном, история команды и адрес арены.">
+  <link rel="icon" href="./assets/club.png">
+  <link rel="preload" href="./assets/oswald.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="./style.css?v=club1">
+  <script defer src="./season.js"></script>
+  <script defer src="./club.js"></script>
+  <script defer src="./motion.js?v=club1"></script>
+  <script defer src="./ice.js?v=club1"></script>
 </head>
-<body>
-  <main>
+<body id="top">
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top"><img src="./assets/club.png" alt="">Ахмат-Гранит</a>
+    <nav id="nav" aria-label="Основное меню">
+      <a href="#games">Матчи</a><a href="#club">О клубе</a><a href="#team">Состав</a><a href="#arena">Арена</a>
+    </nav>
+    <a class="social" href="https://t.me/mhcgranit">Telegram <span>↗</span></a>
+    <button id="menu" aria-label="Меню" aria-expanded="false" aria-controls="nav"></button>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-label="Ахмат-Гранит">
     <svg class="number" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-label="Номер 20" role="img">
       <path pathLength="1" d="M12 208V150Q12 4 175 4H425Q586 4 586 155V205Q586 331 442 358L236 389Q198 396 198 436V444H584V596H10V431Q10 287 158 265L355 234Q400 227 400 191Q400 149 356 149H240Q198 149 198 193V208Z"/>
       <path pathLength="1" fill-rule="evenodd" d="M610 169Q610 4 786 4H1014Q1190 4 1190 169V430Q1190 596 1014 596H786Q610 596 610 430Z M800 209Q800 158 853 158H947Q1000 158 1000 209V391Q1000 442 947 442H853Q800 442 800 391Z"/>
     </svg>
-    <h1><span>Хоккейный клуб</span>Ахмат</h1>
+
+    <div class="intro">
+      <div class="eyebrow">Грозный &nbsp; / &nbsp; РХЛ 2026–27</div>
+      <h1 aria-label="Ахмат-Гранит">Ахмат<span>Гранит</span></h1>
+      <a class="cta" href="#games">Календарь игр <span>↓</span></a>
+    </div>
     <div class="stage">
       <div class="panel"></div>
       <img class="portrait" src="./assets/portrait.png" alt="Хоккеист «Ахмата» в зелёной форме под номером 20" fetchpriority="high">
@@ -26,7 +47,55 @@
         <img class="reflection" src="./assets/skater.png" alt="">
       </div>
     </div>
-  </main>
-  <button id="tilt" type="button" hidden>Включить наклон</button>
+
+    <button id="tilt" type="button" hidden>Включить наклон</button>
+  </section>
+  <aside id="next" aria-label="Ближайшая игра"></aside>
+  <section class="wrap block" id="games">
+    <div class="eyebrow">Регулярный чемпионат</div>
+    <div class="head"><h2>Календарь игр</h2><div class="tabs" id="months" role="group" aria-label="Месяц"></div></div>
+    <div id="matches" aria-live="polite"></div>
+    <div class="note"><span>Время московское · Данные на 16.12.2026</span><a href="https://rhl.fhr.ru/teams/74/calendar/">Календарь РХЛ ↗</a></div>
+  </section>
+  <section id="club">
+    <div class="wrap block">
+      <div class="story">
+        <div><div class="eyebrow">О клубе</div><h2>Из Чехова<br>в <em>Грозный</em></h2></div>
+        <div class="copy">
+          <p>«Ахмат-Гранит» представляет Чеченскую Республику в Западной конференции Российской хоккейной лиги.</p>
+          <p>Клуб основан 1 мая 2023 года. В сезоне 2025/26 «Гранит-Чехов» завоевал серебро НМХЛ. Перед сезоном 2026/27 команда переехала в Грозный и под новым именем стала первым профессиональным хоккейным клубом республики.</p>
+          <a class="more" href="https://fakelhockey.ru/news/novosti_4360.html">О переходе в новый сезон ↗</a>
+        </div>
+      </div>
+      <div class="stats"><div><b>7</b>место на Западе</div><div><b>20</b>матчей</div><div><b>10</b>побед</div><div><b>21</b>очко</div></div>
+      <div class="note">РХЛ · На 16 декабря 2026 года<a href="https://rhl.fhr.ru/teams/74/">Профиль клуба ↗</a></div>
+    </div>
+  </section>
+  <section class="wrap block" id="team">
+    <div class="eyebrow">Сезон 2026–27</div>
+    <div class="head"><h2>Состав</h2><div id="roles" class="tabs" role="group" aria-label="Амплуа"></div></div>
+    <div id="players" aria-live="polite"></div>
+    <div class="note"><span>Главный тренер — Дмитрий Калачев</span><a href="https://rhl.fhr.ru/teams/74/composition/">Заявка РХЛ ↗</a></div>
+  </section>
+  <section id="arena">
+    <div class="wrap block story">
+      <div><div class="eyebrow">Домашняя арена</div><h2>Ледовая арена<br>«Ахмат»</h2>
+      <p>Грозный, ул. Б. Х. Сайтиева, 9с1</p>
+      <a class="cta" href="https://yandex.ru/maps/?text=Грозный%20Сайтиева%209с1">Открыть на карте <span>↗</span></a></div>
+      <svg class="rink" viewBox="0 0 600 300" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <rect x="3" y="3" width="594" height="294" rx="85"/>
+        <path d="M300 3V297 M200 3V297 M400 3V297 M40 18V282 M560 18V282 M40 130a20 20 0 0 1 0 40 M560 130a20 20 0 0 0 0 40"/>
+        <circle cx="300" cy="150" r="52"/>
+        <g id="zone"><circle cx="117" cy="78" r="42"/><circle cx="117" cy="222" r="42"/><circle cx="117" cy="78" r="4"/><circle cx="117" cy="222" r="4"/></g>
+        <use href="#zone" x="366"/>
+        <image href="./assets/club.png" x="221" y="71" width="158" height="158"/>
+      </svg>
+    </div>
+  </section>
+</main>
+<footer class="wrap">
+  <div>Ахмат-Гранит · Сайт болельщиков<br><small>Постер с № 20 — художественная иллюстрация</small></div>
+  <a href="https://vk.ru/mhc_granit">ВКонтакте ↗</a><a href="https://t.me/mhcgranit">Telegram ↗</a><a href="#top">Наверх ↑</a>
+</footer>
 </body>
 </html>
