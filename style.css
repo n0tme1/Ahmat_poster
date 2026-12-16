@@ -149,3 +149,15 @@ h1 span::before { content: ""; width: 3em; height: .22em; background: currentCol
 @keyframes title-in { from { opacity: 0; transform: translateX(-6vw) skewX(-10deg) scaleX(.71) } }
 @keyframes rise { from { opacity: 0; transform: translate(-50%, 6%) scale(.96) } }
 @keyframes glide { from { opacity: 0; transform: translate(-16%, -5%) scale(.86) } }
+
+.skater canvas {
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  inset: 0 auto auto 0;
+  width: 168%;
+  height: 106%;
+}
+@media (prefers-reduced-motion: reduce) {
+  .skater canvas { display: none; }
+}
